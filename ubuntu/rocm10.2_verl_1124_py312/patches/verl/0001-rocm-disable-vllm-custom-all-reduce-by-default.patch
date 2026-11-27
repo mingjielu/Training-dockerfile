@@ -1,0 +1,16 @@
+diff --git a/verl/trainer/config/rollout/rollout.yaml b/verl/trainer/config/rollout/rollout.yaml
+index 7163993d..ee0f6c61 100644
+--- a/verl/trainer/config/rollout/rollout.yaml
++++ b/verl/trainer/config/rollout/rollout.yaml
+@@ -147,7 +147,10 @@ multi_stage_wake_up: false
+ engine_kwargs:
+ 
+   # vllm engine config
+-  vllm: {}
++  # ROCm: memory from PYTORCH_ALLOC_CONF=expandable_segments:True cannot be exported with
++  # hipIpcGetMemHandle, which vLLM's custom all-reduce needs for its CUDA-graph buffers.
++  vllm:
++    disable_custom_all_reduce: True
+ 
+   # sglang engine config
+   sglang: {}
